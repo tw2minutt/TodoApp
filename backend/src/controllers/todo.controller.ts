@@ -5,8 +5,10 @@ export const getTodos = async (
   req: Request,
   res: Response
 ) => {
+  
   try {
-    const todos = await todoService.getTodos();
+    const userId = req.user!.id; 
+    const todos = await todoService.getTodos(userId);
 
     res.json(todos);
   } catch (error) {
@@ -22,7 +24,8 @@ export const createTodos = async (
 ) => {
   try {
     const { title } = req.body;
-    const todo = await todoService.createTodo(title);
+    const userId = req.user!.id;
+    const todo = await todoService.createTodo(title, userId);
 
     res.status(201).json(todo);
   } catch (error) {
@@ -39,7 +42,8 @@ export const updateTodo = async (
   try {
     const id = Number(req.params.id);
     const { completed } = req.body;
-    const todo = await todoService.updateTodo(id, completed);
+    const userId = req.user!.id;
+    const todo = await todoService.updateTodo(id, completed, userId);
     res.json(todo);
   } catch (error) {
     res.status(500).json({
@@ -54,12 +58,12 @@ export const deleteTodo = async (
 ) => {
   try {
     const { id } = req.params;
-
+    const userId = req.user!.id;
     if (!id) {
       return res.status(400).json({ message: "ID is required" });
     }
 
-    const todo = await todoService.deleteTodo(id);
+    const todo = await todoService.deleteTodo(id, userId);
     res.json(todo);
   } catch (error) {
     res.status(500).json({
