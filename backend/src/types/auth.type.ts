@@ -8,3 +8,9 @@ export interface LoginInput {
   email: string;
   password: string;
 }
+
+export interface AuthPayload {
+    id: number;
+    email: string;
+    role: string;
+}
