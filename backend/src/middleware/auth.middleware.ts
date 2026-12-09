@@ -32,6 +32,7 @@ export const authMiddleware = async (req: any, res: any, next: any) => {
         // 6. Chuyển sang middleware/controller tiếp theo
         next();
     } catch (error) {
+        console.error("JWT verification error:", error);
         return res.status(401).json({ error: "Invalid or expired token" });
     }
     console.log(req.user?.id);

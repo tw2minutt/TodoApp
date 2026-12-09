@@ -25,7 +25,10 @@ export const createTodos = async (
   try {
     const { title } = req.body;
     const userId = req.user!.id;
-    const todo = await todoService.createTodo(title, userId);
+    if(!title || typeof title !== "string" || !title.trim()) {
+      return res.status(400).json({ message: "Title is required and must be a string" });
+    }
+    const todo = await todoService.createTodo(title.trim(), userId);
 
     res.status(201).json(todo);
   } catch (error) {
@@ -43,7 +46,18 @@ export const updateTodo = async (
     const id = Number(req.params.id);
     const { completed } = req.body;
     const userId = req.user!.id;
+
+    if(!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ message: "Invalid ID" });
+    }
+    if(typeof completed !== "boolean") {
+      return res.status(400).json({ message: "Completed must be a boolean" });
+    }
+
     const todo = await todoService.updateTodo(id, completed, userId);
+    if(!todo) {
+      return res.status(404).json({ message: "Todo not found" });
+    }
     res.json(todo);
   } catch (error) {
     res.status(500).json({
@@ -57,13 +71,16 @@ export const deleteTodo = async (
   res: Response
 ) => {
   try {
-    const { id } = req.params;
+    const id = Number(req.params.id);
     const userId = req.user!.id;
-    if (!id) {
-      return res.status(400).json({ message: "ID is required" });
+    if (!id || !Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ message: "Invalid ID" });
     }
 
     const todo = await todoService.deleteTodo(id, userId);
+    if(!todo) {
+      return res.status(404).json({ message: "Todo not found" });
+    }
     res.json(todo);
   } catch (error) {
     res.status(500).json({
