@@ -39,3 +39,14 @@ export const login = async (input: LoginInput) => {
     const {password, ...userWithoutPassword } = user;
     return userWithoutPassword;
 }
+
+export const getUserById = async (userId: number) => {
+    const result = await pool.query(
+        `SELECT id, email, username, role, is_active
+         FROM users
+         WHERE id = $1 AND is_active = true`,
+        [userId]
+    );  
+
+    return result.rows[0] || null;
+};

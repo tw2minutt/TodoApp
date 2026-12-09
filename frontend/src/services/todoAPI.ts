@@ -1,36 +1,69 @@
+import type { Todo } from "../types/todo";
+
 const API_URL = "http://localhost:3001/api/todos";
 
-export const getTodos = async () => {
-    const res = await fetch(API_URL);
-    return res.json();
+async function readResponse<T>(response: Response): Promise<T> {
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || data.message || "Todo request failed");
+    }
+
+    return data as T;
 }
 
-export const updateTodo = async (id: number, completed: boolean) => {
-    console.log(id, completed);
-    const res = await fetch(`${API_URL}/${id}`, {
-        method: "PATCH",
+export async function getTodos(token: string): Promise<Todo[]> {
+    const response = await fetch(API_URL, {
         headers: {
-            "Content-Type": "application/json"
+            Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ completed })
-    })
-    return res.json();
+    });
+
+    const todos = await readResponse<Todo[]>(response);
+    if (!Array.isArray(todos)) {
+        throw new Error("Todo list response is not a list");
+    }
+
+    return todos;
 }
 
-export const createTodo = async (title: string) => {
-    const res = await fetch(API_URL, {
+export async function createTodo(title: string, token: string): Promise<Todo> {
+    const response = await fetch(API_URL, {
         method: "POST",
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ title })
-    })
-    return res.json();
+        body: JSON.stringify({ title }),
+    });
+
+    return readResponse<Todo>(response);
 }
 
-export const deleteTodo = async (id: string) => {
-    const res = await fetch(`${API_URL}/${id}`, {
-        method: "DELETE"
-    })
-    return res.json();
+export async function updateTodo(
+    id: number,
+    completed: boolean,
+    token: string
+): Promise<Todo> {
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ completed }),
+    });
+
+    return readResponse<Todo>(response);
+}
+
+export async function deleteTodo(id: string, token: string): Promise<Todo> {
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: "DELETE",
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+
+    return readResponse<Todo>(response);
 }
