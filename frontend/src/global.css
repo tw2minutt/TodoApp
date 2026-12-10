@@ -1,0 +1,21 @@
+:root {
+  --bg: #11131b;
+  --panel: #191b23;
+  --panel-dark: #0c0e16;
+  --panel-soft: #1d1f27;
+  --panel-raised: #282a32;
+  --accent-panel: #33467e;
+  --border: #434655;
+  --accent-border: #59698f;
+  --text: #e1e2ed;
+  --muted: #c3c6d7;
+  --muted-strong: #8d90a0;
+  --accent: #b4c5ff;
+  --accent-muted: #a4b6f5;
+  --accent-text: #002a78;
+  --accent-hover: #c9d5ff;
+  --success: #86efac;
+  --error: #ffb4ab;
+  --error-bg: #93000a;
+  --focus-ring: rgb(180 197 255 / 20%);
+}
