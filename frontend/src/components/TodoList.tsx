@@ -13,7 +13,7 @@ export default function TodoList({
   onToggle
 }: TodoListProps) {
   return (
-    <ul className="space-y-2 mt-4">
+    <ul className="m-0 grid list-none gap-[7px] p-0">
       {todos.map((todo) => (
         <TodoItem
           key={todo.id}
