@@ -1,0 +1,22 @@
+@property --login-border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 135deg;
+}
+
+.borderGradient {
+  background-image:
+    linear-gradient(var(--panel-dark), var(--panel-dark)),
+    conic-gradient(
+      from var(--login-border-angle, 135deg),
+      var(--border) 0%,
+      var(--accent-panel) 14%,
+      var(--accent) 25%,
+      var(--accent-muted) 31%,
+      var(--accent-border) 43%,
+      var(--border) 60%,
+      var(--border) 100%
+    );
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
